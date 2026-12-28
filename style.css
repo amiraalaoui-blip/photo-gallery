@@ -89,3 +89,25 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+#image {
+    width: 80%;
+    max-width: 700px;
+    height: 400px;
+    margin: 30px auto;
+    border: 5px solid #17345c;
+    background-color: #8e68ff;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 22px;
+}
+@media (max-width: 450px) {
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+}
