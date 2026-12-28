@@ -1,23 +1,30 @@
+function showPhoto(figure) {
 
-function showPhoto(photo) {
-    photo.classList.add("active");
+    var image = figure.querySelector("img");
+    var imageDiv = document.getElementById("image");
 
-    var caption = photo.querySelector("figcaption");
+    imageDiv.style.backgroundImage = "url('" + image.src + "')";
+    imageDiv.style.backgroundSize = "cover";
+    imageDiv.style.backgroundPosition = "center";
+    imageDiv.style.backgroundRepeat = "no-repeat";
 
-    document.getElementById("message").textContent =
-        "You selected: " + caption.textContent;
+    imageDiv.textContent = image.alt;
+
+    figure.classList.add("active");
 }
 
-function hidePhoto(photo) {
-    photo.classList.remove("active");
+function hidePhoto(figure) {
 
-    document.getElementById("message").textContent =
-        "Welcome to my photo gallery!";
+    var imageDiv = document.getElementById("image");
+
+    imageDiv.style.backgroundImage = "url('')";
+
+    imageDiv.textContent = "Hover over an image below to display here.";
+
+    figure.classList.remove("active");
 }
 
-// Add tabindex to all figures when the page loads
-function addTabFocus() {
-    console.log("Page loaded successfully!");
+function addTabIndex() {
 
     var figures = document.querySelectorAll("figure");
 
@@ -26,4 +33,4 @@ function addTabFocus() {
     }
 }
 
-window.addEventListener("load", addTabFocus);
+window.addEventListener("load", addTabIndex);
